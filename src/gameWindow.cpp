@@ -21,9 +21,9 @@ gameWindow::gameWindow(string playerName, int cols, int rows, int mineCount)
 
     // Calculate where each button lives (top-left corner)
     float btnY = 32.0f * (rows + 0.5f);
-    posFace        = sf::Vector2f((cols / 2.0f) * 32.0f - 32.0f, btnY);
-    posDebug       = sf::Vector2f(cols * 32.0f - 304.0f, btnY);
-    posPause       = sf::Vector2f(cols * 32.0f - 240.0f, btnY);
+    posFace = sf::Vector2f((cols / 2.0f) * 32.0f - 32.0f, btnY);
+    posDebug = sf::Vector2f(cols * 32.0f - 304.0f, btnY);
+    posPause = sf::Vector2f(cols * 32.0f - 240.0f, btnY);
     posLeaderboard = sf::Vector2f(cols * 32.0f - 176.0f, btnY);
 }
 
@@ -53,7 +53,9 @@ int gameWindow::getElapsedSeconds() {
         total += gameClock.getElapsedTime();
 
     int secs = (int)total.asSeconds();
-    if (secs > 999) secs = 999;
+    if (secs > 999) {
+        secs = 999;
+    }
     return secs;
 }
 
@@ -80,11 +82,13 @@ void gameWindow::drawMineCounter(sf::RenderWindow &window) {
         drawDigit(window, 10, 12.0f, y);  // draw '-'
         count = -count;
     }
-    if (count > 999) count = 999;
+    if (count > 999) {
+        count = 999;
+    }
 
-    drawDigit(window, count / 100,        33.0f, y);
-    drawDigit(window, (count % 100) / 10, 54.0f, y);
-    drawDigit(window, count % 10,         75.0f, y);
+    drawDigit(window, count / 100,33.0f, y);
+    drawDigit(window, (count % 100) / 10,54.0f, y);
+    drawDigit(window, count % 10,75.0f, y);
 }
 
 void gameWindow::drawTimer(sf::RenderWindow &window) {
@@ -93,18 +97,18 @@ void gameWindow::drawTimer(sf::RenderWindow &window) {
     int secs = total % 60;
     if (mins > 99) mins = 99;
 
-    float y  = 32.0f * (rows + 0.5f) + 16.0f;
+    float y = 32.0f * (rows + 0.5f) + 16.0f;
     float mX = cols * 32.0f - 97.0f;
     float sX = cols * 32.0f - 54.0f;
 
-    drawDigit(window, mins / 10,  mX,        y);
-    drawDigit(window, mins % 10,  mX + 21.0f, y);
-    drawDigit(window, secs / 10,  sX,        y);
-    drawDigit(window, secs % 10,  sX + 21.0f, y);
+    drawDigit(window,mins / 10, mX, y);
+    drawDigit(window,mins % 10, mX + 21.0f, y);
+    drawDigit(window,secs / 10, sX, y);
+    drawDigit(window,secs % 10, sX + 21.0f, y);
 }
 
 void gameWindow::drawTile(sf::RenderWindow &window, int col, int row) {
-    Tile &t = board.tiles[row][col];
+    Tile t = board.tiles[row][col];
     float x = col * 32.0f;
     float y = row * 32.0f;
 
@@ -217,13 +221,19 @@ void gameWindow::handleLeftClick(float mx, float my) {
 }
 
 void gameWindow::handleRightClick(float mx, float my) {
-    if (paused || state != GameState::Playing || leaderboardOpen) return;
-    if (my >= rows * 32.0f) return;
+    if (paused || state != GameState::Playing || leaderboardOpen) {
+        return;
+    }
+    if (my >= rows * 32.0f) {
+        return;
+    }
 
     int col = (int)(mx / 32);
     int row = (int)(my / 32);
 
-    if (col < 0 || col >= cols || row < 0 || row >= rows) return;
+    if (col < 0 || col >= cols || row < 0 || row >= rows) {
+        return;
+    }
 
     Tile &t = board.tiles[row][col];
     if (t.state == TileState::Hidden) {
